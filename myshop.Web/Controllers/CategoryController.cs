@@ -1,39 +1,43 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using myshop.DataAccess;
+using myshop.BLL.Services.IServices;
 using myshop.Entities.Models;
+using Microsoft.AspNetCore.Authorization;
 
-namespace myshop.Web.Areas.Admin.Controllers
+namespace myshop.Web.Controllers
 {
+    [Area("Admin")]
+    [Authorize(Roles = "Admin")]
     public class CategoryController : Controller
     {
-        private readonly ApplicationDbContext _context;
+        // 1. استبدلنا IUnitOfWork بـ ICategoryService
+        private readonly ICategoryService _categoryService;
 
-        public CategoryController(ApplicationDbContext context)
+        public CategoryController(ICategoryService categoryService)
         {
-            _context = context;
+            _categoryService = categoryService;
         }
 
         public IActionResult Index()
         {
-            var categories = _context.Categories.ToList();
+            var categories = _categoryService.GetAllCategories();
             return View(categories);
         }
 
         [HttpGet]
         public IActionResult Create()
         {
-
             return View();
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public IActionResult Create(Category category)
         {
             if (ModelState.IsValid)
             {
-                _context.Categories.Add(category);
-                _context.SaveChanges();
-                TempData["Create"] = "Item has Created Successfully";
+                _categoryService.CreateCategory(category);
+                
+                TempData["success"] = "Category created successfully";
                 return RedirectToAction("Index");
             }
             return View(category);
@@ -42,24 +46,26 @@ namespace myshop.Web.Areas.Admin.Controllers
         [HttpGet]
         public IActionResult Edit(int? id)
         {
-            if (id == null | id == 0)
-            {
-                NotFound();
-            }
-            var categoryIndb = _context.Categories.Find(id);
+            if (id == null || id == 0)
+                return NotFound();
 
-            return View(categoryIndb);
+            var category = _categoryService.GetCategoryById(id);
+            
+            if (category == null)
+                return NotFound();
+
+            return View(category);
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public IActionResult Edit(Category category)
         {
             if (ModelState.IsValid)
             {
-                _context.Categories.Update(category);
-
-                _context.SaveChanges();
-                TempData["Update"] = "Data has Updated Successfully";
+                _categoryService.UpdateCategory(category);
+                
+                TempData["success"] = "Category updated successfully";
                 return RedirectToAction("Index");
             }
             return View(category);
@@ -68,26 +74,28 @@ namespace myshop.Web.Areas.Admin.Controllers
         [HttpGet]
         public IActionResult Delete(int? id)
         {
-            if (id == null | id == 0)
-            {
-                NotFound();
-            }
-            var categoryIndb = _context.Categories.Where(x => x.Id == id).FirstOrDefault();
+            if (id == null || id == 0)
+                return NotFound();
 
-            return View(categoryIndb);
+            var category = _categoryService.GetCategoryById(id);
+            
+            if (category == null)
+                return NotFound();
+
+            return View(category);
         }
 
-        [HttpPost]
-        public IActionResult DeleteCategory(int? id)
+        [HttpPost, ActionName("Delete")]
+        [ValidateAntiForgeryToken]
+        public IActionResult DeletePOST(int? id)
         {
-            var categoryIndb = _context.Categories.FirstOrDefault(x => x.Id == id);
-            if (categoryIndb == null)
-            {
-                NotFound();
-            }
-            _context.Categories.Remove(categoryIndb);
-            _context.SaveChanges();
-            TempData["Delete"] = "Item has Deleted Successfully";
+            var category = _categoryService.GetCategoryById(id);
+            if (category == null)
+                return NotFound();
+
+            _categoryService.DeleteCategory(id);
+            
+            TempData["success"] = "Category deleted successfully";
             return RedirectToAction("Index");
         }
     }

@@ -1,174 +1,129 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Hosting;
-using myshop.DataAccess;
+using myshop.BLL.Services.IServices;
 using myshop.Entities.Models;
 using myshop.Entities.ViewModels;
+using System.Linq;
+using Microsoft.AspNetCore.Authorization;
 
-namespace myshop.Web.Areas.Admin.Controllers
+namespace myshop.Web.Controllers
 {
+    [Area("Admin")]
+    [Authorize(Roles = "Admin")]
     public class ProductController : Controller
     {
-        private readonly ApplicationDbContext _context;
-        private readonly IWebHostEnvironment _webHostEnvironment;
+        private readonly IProductService _productService;
+        private readonly ICategoryService _categoryService;
 
-        public ProductController(ApplicationDbContext context, IWebHostEnvironment webHostEnvironment)
+        public ProductController(IProductService productService, ICategoryService categoryService)
         {
-            _context = context;
-            _webHostEnvironment = webHostEnvironment;
+            _productService = productService;
+            _categoryService = categoryService;
         }
 
         public IActionResult Index()
         {
-            return View();
-        }
-
-        [HttpGet]
-        public IActionResult GetData()
-        {
-            var products = _context.Products
-                .Include(x => x.Category)
-                .Select(x => new
-                {
-                    id = x.Id,
-                    name = x.Name,
-                    description = x.Description,
-                    price = x.Price,
-                    categoryName = x.Category.Name
-                })
-                .ToList();
-
-            return Json(new { data = products });
+            var products = _productService.GetAllProducts();
+            return View(products);
         }
 
         [HttpGet]
         public IActionResult Create()
         {
-            ProductVM productVM = new ProductVM()
+            ProductVM productVM = new()
             {
                 Product = new Product(),
-                CategoryList = _context.Categories.Select(x => new SelectListItem
+                CategoryList = _categoryService.GetAllCategories().Select(u => new SelectListItem
                 {
-                    Text = x.Name,
-                    Value = x.Id.ToString()
+                    Text = u.Name,
+                    Value = u.Id.ToString()
                 })
             };
             return View(productVM);
         }
 
         [HttpPost]
-        public IActionResult Create(ProductVM productVM,IFormFile file)
+        [ValidateAntiForgeryToken]
+        public IActionResult Create(ProductVM productVM)
         {
             if (ModelState.IsValid)
             {
-                string RootPath = _webHostEnvironment.WebRootPath;
-                if (file != null)
-                {
-                    string filename = Guid.NewGuid().ToString();
-                    var Upload = Path.Combine(RootPath, @"Images\Products");
-                    var ext = Path.GetExtension(file.FileName);
-
-                    using (var filestream = new FileStream(Path.Combine(Upload,filename+ext),FileMode.Create))
-                    {
-                        file.CopyTo(filestream);
-                    }
-                    productVM.Product.Img = @"Images\Products\" + filename + ext;
-                }
-
-                _context.Products.Add(productVM.Product);
-                _context.SaveChanges();
-                TempData["Create"] = "Item has Created Successfully";
+                _productService.CreateProduct(productVM.Product);
+                TempData["success"] = "Product created successfully";
                 return RedirectToAction("Index");
             }
-            return View(productVM.Product);
+            productVM.CategoryList = _categoryService.GetAllCategories().Select(u => new SelectListItem
+            {
+                Text = u.Name,
+                Value = u.Id.ToString()
+            });
+            return View(productVM);
         }
+
         [HttpGet]
         public IActionResult Edit(int? id)
         {
             if (id == null || id == 0)
-            {
                 return NotFound();
-            }
 
-            ProductVM productVM = new ProductVM()
+            ProductVM productVM = new()
             {
-                Product = _context.Products.FirstOrDefault(x => x.Id == id),
-                CategoryList = _context.Categories.Select(x => new SelectListItem
+                Product = _productService.GetProductById(id),
+                CategoryList = _categoryService.GetAllCategories().Select(u => new SelectListItem
                 {
-                    Text = x.Name,
-                    Value = x.Id.ToString()
+                    Text = u.Name,
+                    Value = u.Id.ToString()
                 })
             };
 
+            if (productVM.Product == null)
+                return NotFound();
+
             return View(productVM);
         }
-        
+
         [HttpPost]
-        public IActionResult Edit(ProductVM productVM, IFormFile? file)
+        [ValidateAntiForgeryToken]
+        public IActionResult Edit(ProductVM productVM)
         {
             if (ModelState.IsValid)
             {
-                string RootPath = _webHostEnvironment.WebRootPath;
-
-                if (file != null)
-                {
-                    string filename = Guid.NewGuid().ToString();
-                    var Upload = Path.Combine(RootPath, @"Images\Products");
-                    var ext = Path.GetExtension(file.FileName);
-
-                    if (productVM.Product.Img != null)
-                    {
-                        var oldimg = Path.Combine(RootPath, productVM.Product.Img.TrimStart('\\'));
-
-                        if (System.IO.File.Exists(oldimg))
-                        {
-                            System.IO.File.Delete(oldimg);
-                        }
-                    }
-
-                    using (var filestream = new FileStream(Path.Combine(Upload, filename + ext), FileMode.Create))
-                    {
-                        file.CopyTo(filestream);
-                    }
-
-                    productVM.Product.Img = @"Images\Products\" + filename + ext;
-                }
-
-                _context.Products.Update(productVM.Product);
-                _context.SaveChanges();
-
-                TempData["Update"] = "Data has Updated Successfully";
+                _productService.UpdateProduct(productVM.Product);
+                TempData["success"] = "Product updated successfully";
                 return RedirectToAction("Index");
             }
-
-            return View(productVM.Product);
+            productVM.CategoryList = _categoryService.GetAllCategories().Select(u => new SelectListItem
+            {
+                Text = u.Name,
+                Value = u.Id.ToString()
+            });
+            return View(productVM);
         }
-        
-        [HttpDelete]
+
+        [HttpGet]
         public IActionResult Delete(int? id)
         {
-            var productIndb = _context.Products.FirstOrDefault(x => x.Id == id);
+            if (id == null || id == 0)
+                return NotFound();
+    
+            var product = _productService.GetProductById(id);
+            if (product == null)
+                return NotFound();
 
-            if (productIndb == null)
-            {
-                return Json(new { success = false, message = "Error while Deleting" });
-            }
-
-            _context.Products.Remove(productIndb);
-
-            var oldimg = Path.Combine(_webHostEnvironment.WebRootPath, productIndb.Img.TrimStart('\\'));
-
-            if (System.IO.File.Exists(oldimg))
-            {
-                System.IO.File.Delete(oldimg);
-            }
-
-            _context.SaveChanges();
-
-            return Json(new { success = true, message = "file has been Deleted" });
+            return View(product);
         }
 
+        [HttpPost, ActionName("Delete")]
+        [ValidateAntiForgeryToken]
+        public IActionResult DeletePOST(int? id)
+        {
+            var product = _productService.GetProductById(id);
+            if (product == null)
+                return NotFound();
 
+            _productService.DeleteProduct(id);
+            TempData["success"] = "Product deleted successfully";
+            return RedirectToAction("Index");
+        }
     }
 }

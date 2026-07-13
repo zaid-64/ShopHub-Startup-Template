@@ -1,0 +1,16 @@
+C:\Users\USER\Desktop\level2\ShopHub-Startup-Template\myshop.DataAccess\bin\Debug\net8.0\myshop.DataAccess.deps.json
+C:\Users\USER\Desktop\level2\ShopHub-Startup-Template\myshop.DataAccess\bin\Debug\net8.0\myshop.DataAccess.dll
+C:\Users\USER\Desktop\level2\ShopHub-Startup-Template\myshop.DataAccess\bin\Debug\net8.0\myshop.DataAccess.pdb
+C:\Users\USER\Desktop\level2\ShopHub-Startup-Template\myshop.DataAccess\bin\Debug\net8.0\myshop.Entities.dll
+C:\Users\USER\Desktop\level2\ShopHub-Startup-Template\myshop.DataAccess\bin\Debug\net8.0\myshop.Entities.pdb
+C:\Users\USER\Desktop\level2\ShopHub-Startup-Template\myshop.DataAccess\obj\Debug\net8.0\myshop.DataAccess.csproj.AssemblyReference.cache
+C:\Users\USER\Desktop\level2\ShopHub-Startup-Template\myshop.DataAccess\obj\Debug\net8.0\myshop.DataAccess.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\USER\Desktop\level2\ShopHub-Startup-Template\myshop.DataAccess\obj\Debug\net8.0\myshop.DataAccess.AssemblyInfoInputs.cache
+C:\Users\USER\Desktop\level2\ShopHub-Startup-Template\myshop.DataAccess\obj\Debug\net8.0\myshop.DataAccess.AssemblyInfo.cs
+C:\Users\USER\Desktop\level2\ShopHub-Startup-Template\myshop.DataAccess\obj\Debug\net8.0\myshop.DataAccess.csproj.CoreCompileInputs.cache
+C:\Users\USER\Desktop\level2\ShopHub-Startup-Template\myshop.DataAccess\obj\Debug\net8.0\myshop.DataAccess.sourcelink.json
+C:\Users\USER\Desktop\level2\ShopHub-Startup-Template\myshop.DataAccess\obj\Debug\net8.0\myshop.D.0D8314D7.Up2Date
+C:\Users\USER\Desktop\level2\ShopHub-Startup-Template\myshop.DataAccess\obj\Debug\net8.0\myshop.DataAccess.dll
+C:\Users\USER\Desktop\level2\ShopHub-Startup-Template\myshop.DataAccess\obj\Debug\net8.0\refint\myshop.DataAccess.dll
+C:\Users\USER\Desktop\level2\ShopHub-Startup-Template\myshop.DataAccess\obj\Debug\net8.0\myshop.DataAccess.pdb
+C:\Users\USER\Desktop\level2\ShopHub-Startup-Template\myshop.DataAccess\obj\Debug\net8.0\ref\myshop.DataAccess.dll

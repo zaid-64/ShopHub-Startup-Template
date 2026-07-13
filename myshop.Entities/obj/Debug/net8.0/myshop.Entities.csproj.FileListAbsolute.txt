@@ -1,0 +1,12 @@
+C:\Users\USER\Desktop\level2\ShopHub-Startup-Template\myshop.Entities\bin\Debug\net8.0\myshop.Entities.deps.json
+C:\Users\USER\Desktop\level2\ShopHub-Startup-Template\myshop.Entities\bin\Debug\net8.0\myshop.Entities.dll
+C:\Users\USER\Desktop\level2\ShopHub-Startup-Template\myshop.Entities\bin\Debug\net8.0\myshop.Entities.pdb
+C:\Users\USER\Desktop\level2\ShopHub-Startup-Template\myshop.Entities\obj\Debug\net8.0\myshop.Entities.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\USER\Desktop\level2\ShopHub-Startup-Template\myshop.Entities\obj\Debug\net8.0\myshop.Entities.AssemblyInfoInputs.cache
+C:\Users\USER\Desktop\level2\ShopHub-Startup-Template\myshop.Entities\obj\Debug\net8.0\myshop.Entities.AssemblyInfo.cs
+C:\Users\USER\Desktop\level2\ShopHub-Startup-Template\myshop.Entities\obj\Debug\net8.0\myshop.Entities.csproj.CoreCompileInputs.cache
+C:\Users\USER\Desktop\level2\ShopHub-Startup-Template\myshop.Entities\obj\Debug\net8.0\myshop.Entities.sourcelink.json
+C:\Users\USER\Desktop\level2\ShopHub-Startup-Template\myshop.Entities\obj\Debug\net8.0\myshop.Entities.dll
+C:\Users\USER\Desktop\level2\ShopHub-Startup-Template\myshop.Entities\obj\Debug\net8.0\refint\myshop.Entities.dll
+C:\Users\USER\Desktop\level2\ShopHub-Startup-Template\myshop.Entities\obj\Debug\net8.0\myshop.Entities.pdb
+C:\Users\USER\Desktop\level2\ShopHub-Startup-Template\myshop.Entities\obj\Debug\net8.0\ref\myshop.Entities.dll
